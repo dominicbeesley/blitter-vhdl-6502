@@ -38,8 +38,8 @@ entity fb_HDMI_seq_ctl is
 		fb_p2c_o								: out		fb_con_i_per_o_t;
 	
 		mode_alpha_o						: out		std_logic;							-- when 1 alpha (ansi text) mode i.e. char in plane 0, attrs in plane 1
-		addr_alpha_fontA					: out		std_logic_vector(7 downto 0)
-
+		addr_alpha_fontA					: out		std_logic_vector(7 downto 0);
+		SEQ_shadow_o						: out    std_logic
 	);
 end fb_HDMI_seq_ctl;
 
@@ -64,6 +64,7 @@ architecture rtl of fb_HDMI_seq_ctl is
 	signal 	r_IX					: unsigned(2 downto 0);
 	signal	r_mode_alpha		: std_logic;
 	signal   r_addr_alpha_fontA: std_logic_vector(7 downto 0);		-- font base address this will be multiplied by x"1000"
+	signal	r_SEQ_shadow		: std_logic;
 
 begin
 
@@ -75,6 +76,7 @@ begin
 
 	mode_alpha_o <= r_mode_alpha;
 	addr_alpha_fontA <= r_addr_alpha_fontA;
+	SEQ_shadow_o <= r_SEQ_shadow;
 
 
 	p_per_state:process(fb_syscon_i)
@@ -137,6 +139,7 @@ begin
 			r_mode_alpha <= '0';
 			r_addr_alpha_fontA <= (others => '0');
 			r_IX <= (others => '0');
+         r_SEQ_shadow <= '0';
 		elsif rising_edge(fb_syscon_i.clk) then
 			if r_d_wr_stb = '1' then
 				if r_A = "1" then
@@ -146,6 +149,8 @@ begin
 							r_mode_alpha <= r_D_wr(0);
 						when 1 => 
 							r_addr_alpha_fontA <= r_D_wr;
+						when 2 =>
+							r_SEQ_shadow <= r_D_wr(0);
 						when others =>
 							null;
 					end case;

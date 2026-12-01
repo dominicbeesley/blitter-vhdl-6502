@@ -203,7 +203,7 @@ architecture rtl of fb_hdmi is
    signal i_SEQ_SPR_A               : unsigned(numbits(G_N_SPRITES) + 3 downto 0);
    signal i_SEQ_SPR_D               : std_logic_vector(7 downto 0);
    signal i_SEQ_SPR_A_pre           : t_spr_pre_array(G_N_SPRITES-1 downto 0);
-
+   signal i_SEQ_shadow              : std_logic;
 
 begin
 
@@ -411,7 +411,9 @@ begin
       fb_p2c_o          => i_seqctl_fb_p2c,
    
       mode_alpha_o      => i_seq_alphamode,
-      addr_alpha_fontA  => i_seq_alphaaddrfontA
+      addr_alpha_fontA  => i_seq_alphaaddrfontA,
+
+      SEQ_shadow_o      => i_SEQ_shadow
    );
 
    p_seq_ctl_48:process(clk_48M_i)
@@ -467,6 +469,7 @@ begin
 
       SEQ_alphamode_i      => r_seq_alphamode48,
       SEQ_font_addr_A      => r_seq_alphaaddrfontA48,
+      SEQ_shadow_i         => i_SEQ_shadow,
 
       SEQ_SPR_DATA_req_i   => i_SEQ_SPR_DATA_req,
       SEQ_SPR_DATAPTR_A_i  => i_SEQ_SPR_DATAPTR_A,

@@ -50,6 +50,7 @@ entity vidmem_sequencer is
 		-- SEQ registers in
 		SEQ_alphamode_i					: in	std_logic;
 		SEQ_font_addr_A					: in	std_logic_vector(7 downto 0);
+		SEQ_shadow_i						: in  std_logic;
 
 		-- sprite registers in
 		SEQ_SPR_DATA_req_i				: in  std_logic;
@@ -124,10 +125,10 @@ begin
 			  unsigned(crtc_ma_i(11 downto 8)) + 6 when scroll_latch_c_i = "10" else
 			  unsigned(crtc_ma_i(11 downto 8)) + 11;
 
-	i_RAMA_PLANE0 <= 	"001111" & crtc_ma_i(10 downto 0) when ttx80mode_i = '1' and ttxmode_i = '1' else
-							"0011111" & crtc_ma_i(9 downto 0) when ttxmode_i = '1' else
-							"00111" & crtc_ma_i(10 downto 0) & '0' when SEQ_alphamode_i = '1' else
-							"00" & std_logic_vector(i_aa(3 downto 0)) & crtc_ma_i(7 downto 0) & crtc_ra_i(2 downto 0);			
+	i_RAMA_PLANE0 <= 	SEQ_shadow_i & "01111" & crtc_ma_i(10 downto 0) when ttx80mode_i = '1' and ttxmode_i = '1' else
+							SEQ_shadow_i & "011111" & crtc_ma_i(9 downto 0) when ttxmode_i = '1' else
+							SEQ_shadow_i & "0111" & crtc_ma_i(10 downto 0) & '0' when SEQ_alphamode_i = '1' else
+							SEQ_shadow_i & "0" & std_logic_vector(i_aa(3 downto 0)) & crtc_ma_i(7 downto 0) & crtc_ra_i(2 downto 0);			
 
 	i_RAMA_PLANE1 <= 	(others => '1') when ttxmode_i = '1' else
 							"00111" & crtc_ma_i(10 downto 0) & '1' when SEQ_alphamode_i = '1' else
