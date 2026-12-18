@@ -605,7 +605,7 @@ begin
                      if fb_con_p2c_i.D_ack = '1' then
                         r_state <= exec_move16_1;
                         if r_op(4) = '0' then
-                           r_arg_1 <= std_logic_vector(unsigned(r_arg_1) + 1);
+                           r_arg_0 <= std_logic_vector(unsigned(r_arg_0) + 1);
                         end if;
                      end if;
                   when exec_move16_1 =>
