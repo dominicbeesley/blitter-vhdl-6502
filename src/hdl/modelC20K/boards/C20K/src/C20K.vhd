@@ -611,8 +611,8 @@ GCHIPSET: IF G_INCL_CHIPSET GENERATE
 		cpu_halt_o		=> i_chipset_cpu_halt,
 		cpu_int_o		=> i_chipset_cpu_int,
 
-		vsync_i			=> not i_vid_48_vs,
-		hsync_i			=> not i_vid_48_hs,
+		vsync_i			=> i_vid_48_vs,
+		hsync_i			=> i_vid_48_hs,
 
 		I2C_SDA_io		=> I2C_SDA_io,
 		I2C_SCL_io		=> I2C_SCL_io,
